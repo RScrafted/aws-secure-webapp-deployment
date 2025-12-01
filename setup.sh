@@ -1,23 +1,38 @@
 #!/bin/bash
 
 # Author: Rachit
-# Date: 08 Aug, 2025
-# Purpose: Installation Script: Git, Node.js, npm
+# Date: 01 Dec, 2025
+# Purpose: Installation Script: Node.js using NVM
 
+set -euo pipefail
+
+# -----------------------------
 # Update and upgrade system
+# -----------------------------
 echo "🔄 Updating system..."
 sudo apt update && sudo apt upgrade -y
 
-# Install Git
-echo "📦 Installing Git..."
-sudo apt install git -y
+# -----------------------------
+# Install NVM (Node Version Manager)
+# -----------------------------
+# Download and install nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 
-# Install Node.js and npm
-echo "📦 Installing Node.js and npm..."
-sudo apt install nodejs npm -y
+# in lieu of restarting the shell
+\. "$HOME/.nvm/nvm.sh"
 
-# Show installed versions
+# Download and install Node.js:
+nvm install 24
+
+# Verify the Node.js version:
+node -v # Should print "v24.11.1".
+
+# Verify npm version:
+npm -v # Should print "11.6.2".
+
+# -----------------------------
+# 5️⃣ Show installed versions
+# -----------------------------
 echo "✅ Installation complete. Versions:"
-echo -n "Git version: " && git --version
-echo -n "Node.js version: " && nodejs --version
-echo -n "npm version: " && npm --version
+echo -n "Node.js version: " && node -v
+echo -n "npm version: " && npm -v

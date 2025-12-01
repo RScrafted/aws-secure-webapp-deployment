@@ -1,4 +1,16 @@
-## 1. Node.js App — AWS Deployment
+<h1> Node.js App — AWS Deployment </h1>
+
+<h2>Table Of Content</h2>
+
+- [1. Introduction](#1-introduction)
+- [2. Flow Diagram](#2-flow-diagram)
+- [3. AWS Deployment](#3-aws-deployment)
+- [4. Common Setup Steps](#4-common-setup-steps)
+
+
+---
+
+## 1. Introduction
 
 This project demonstrates **AWS infrastructure setup** and **secure deployment** of a Node.js web application.
 The application fetches live weather data from [WeatherAPI.com](https://www.weatherapi.com/) and displays it in a browser UI.
@@ -9,12 +21,12 @@ The focus of this project:
 * Deploying a working Node.js web app on AWS EC2
 * Keeping API keys private by using `.env` (excluded via `.gitignore`)
 
-### 1.1. Notes
+**Notes**
 
 * `.env` is excluded via `.gitignore` for security, therefore, each deployment requires manually creating `.env`
 * Feel free to leave your thoughts in discussion. And star the repo if you like the detailed approach.
 
-### 1.2. Flow Diagram
+## 2. Flow Diagram
 
 ```mermaid
 flowchart TB
@@ -34,53 +46,7 @@ flowchart TB
 
 ---
 
-## 2. **Common Setup Steps**
-
-These steps are the same whether you are running locally or on AWS.
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/RScrafted/aws-secure-webapp-deployment.git --progress
-   cd aws-secure-webapp-deployment
-   ```
-
-2. **Run the setup script** — Installs Git, Node.js, and npm
-
-   ```bash
-   chmod +x setup.sh
-   ./setup.sh
-   ```
-
-3. **Create `.env` file** *(manual step — keeps API key private)*
-
-   ```env
-   PORT=3000
-   WEATHER_API_KEY=your_api_key_here
-   ```
-
-4. **Install dependencies and start the application**
-
-   ```bash
-   cd aws-secure-webapp-deployment
-   npm install
-   npm start
-   ```
-
-5. **Test in browser**
-
-   * Local: `http://localhost:3000`
-   * AWS: `http://<public-ip>:3000`
-
----
-
-### 2.1. 💻 Local Test
-
-Just follow the **Common Setup Steps** on your local machine.
-
----
-
-### 2.2. ☁️ AWS Test
+## 3. AWS Deployment
 
 1. **Create IAM user**
 
@@ -106,6 +72,50 @@ Just follow the **Common Setup Steps** on your local machine.
    ```
 
 5. **Follow the Common Setup Steps** inside the EC2 instance.
+
+---
+
+## 4. Common Setup Steps
+
+These steps are the same whether you are running the app locally or on the AWS.
+
+1. **Clone the repository**
+
+   ```bash
+   sudo apt install git -y
+   git --version
+   git clone https://github.com/RScrafted/aws-secure-webapp-deployment.git --progress
+   cd aws-secure-webapp-deployment
+   ```
+
+2. **Run the setup script** — Installs Git, Node.js, and npm
+
+   ```bash
+   chmod +x setup.sh
+   ./setup.sh
+   ```
+
+3. **Create `.env` file** *(manual step — keeps API key private)*
+
+   ```bash
+   cat > .env <<'EOF'
+   PORT=3000
+   WEATHER_API_KEY=your_api_key_here
+   EOF
+   ```
+
+4. **Install dependencies and start the application**
+
+   ```bash
+   npm install
+   npm start
+   ```
+> ensure, your `pwd` is `aws-secure-webapp-deployment`
+
+5. **Test in browser**
+
+   * Local: `http://localhost:3000`
+   * AWS: `http://<public-ip>:3000`
 
 ---
 
